@@ -26,7 +26,7 @@ Create the PostgreSQL database (enter password _nyaruka_ when prompted):
 Link up the development settings file
 
 ```
-% ln -s casepro/settings.py.postgres casepro/settings.py
+% cp casepro/settings.py.dev casepro/settings.py
 ```
 
 Sync the database adding all the models:
