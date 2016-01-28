@@ -32,7 +32,7 @@ Link up the development settings file
 Sync the database adding all the models:
 
 ```
-% python manage.py syncdb
+% python manage.py migrate
 ```
 
 Create our superuser account. Note that CasePro forces a user's username to be always be the same as their email 
