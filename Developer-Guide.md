@@ -11,8 +11,8 @@ Install Python dependencies:
 ```
 % cd casepro
 % virtualenv env
-% source env/bin/activate
-% pip install -r pip-requires.txt
+% . env/bin/activate
+% pip install -r pip-freeze.txt
 ```
 
 Create the PostgreSQL database (enter password _nyaruka_ when prompted):
