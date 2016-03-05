@@ -48,10 +48,14 @@ At this point everything should be good to go, you can start with:
 % python manage.py runserver
 ```
 
-To run background tasks, you'll also need to start celery:
+To run background tasks, you'll also need to start celery workers for the two task queues:
 
 ```
-% celery -A casepro worker -B -l info
+% celery worker -A casepro -Q celery -B -n casepro.celery --loglevel=INFO
+```
+
+```
+% celery worker -A casepro -Q sync -n casepro.sync --loglevel=INFO
 ```
 
 ## Running Tests
@@ -69,7 +73,7 @@ The application uses subdomains to determine which organization a user is curren
 127.0.0.1	localhost testing.localhost
 ```
 
-## RapidPro Integration
+## Backend Integration
 
 The default development settings file connects to [rapidpro.io](http://rapidpro.io). To integrate with a different 
-RapidPro instance, either edit this file or create a new settings file.
+backend, either edit this file or create a new settings file.
