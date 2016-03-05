@@ -21,6 +21,7 @@ Create the PostgreSQL database (enter password _nyaruka_ when prompted):
 % createdb casepro
 % createuser casepro -P -E
 % psql -c "GRANT ALL PRIVILEGES ON DATABASE casepro to casepro;"
+% psql -c "CREATE EXTENSION hstore;"
 ```
 
 Link up the development settings file
