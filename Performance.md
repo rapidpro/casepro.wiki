@@ -13,7 +13,7 @@ CREATE INDEX msgs_inbox ON msgs_message(org_id, created_on DESC)
 WHERE is_active = TRUE AND is_handled = TRUE AND is_archived = FALSE AND has_labels = TRUE;
 ```
 
-## Daily Count Reporting
+## Daily Counts
 
 The charts of replies sent per month at the org, partner and user levels are generated from per-day counts of replies (`statistics.DailyCount`). To avoid deadlocks, new items are always recorded by inserting a new count of 1 rather than updating an existing count for that day. When counts are read from the database, they are summed for each day or month. A scheduled background process is then responsible for squashing those counts into a single count per day, so that the count table doesn't get too big.
 
