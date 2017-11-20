@@ -76,5 +76,9 @@ The application uses subdomains to determine which organization a user is curren
 
 ## Backend Integration
 
-The default development settings file connects to [rapidpro.io](http://rapidpro.io). To integrate with a different 
-backend, either edit this file or create a new settings file.
+The default development settings file uses a "noop" backend that doesn't actually connect to a RapidPro instance. To connect your development instance to RapidPro instance you will need to change these settings to something like:
+
+```
+SITE_API_HOST = 'http://localhost:8001/'
+SITE_BACKEND = 'casepro.backend.rapidpro.RapidProBackend'
+```
