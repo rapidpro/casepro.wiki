@@ -52,11 +52,11 @@ At this point everything should be good to go, you can start with:
 To run background tasks, you'll also need to start celery workers for the two task queues:
 
 ```
-% celery worker -A casepro -Q celery -B -n casepro.celery --loglevel=INFO
+% celery -A worker casepro -Q celery -B -n casepro.celery --loglevel=INFO
 ```
 
 ```
-% celery worker -A casepro -Q sync -n casepro.sync --loglevel=INFO
+% celery -A casepro worker -Q sync -n casepro.sync --loglevel=INFO
 ```
 
 ## Running Tests
